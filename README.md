@@ -1,65 +1,62 @@
-# Kasane
+<p align="center"><img src="icon.png" width="88" height="88" alt=""></p>
+<h1 align="center">IchinoseLoki</h1>
+<p align="center">A real-time voice changer for games and calls on Windows.</p>
+<p align="center"><strong><a href="https://github.com/IchinoseLoki/kasane/raw/refs/heads/main/downloads/IchinoseLoki-v2-windows.zip">Download v2 for Windows x64 (6.3 MiB)</a></strong> &nbsp; · &nbsp; <a href="https://ichinoseloki.github.io/kasane/">Setup guide</a></p>
 
-**[Run online →](https://ichinoseloki.github.io/kasane/)** &nbsp; · &nbsp; **[Download ZIP ↓](https://github.com/IchinoseLoki/kasane/archive/refs/heads/main.zip)**
+Speak into your usual microphone and send the converted voice to Discord, a game or your headphones. IchinoseLoki runs [w-okada’s VCClient](https://github.com/w-okada/voice-changer) locally and uses Microsoft Edge for its controls.
 
-Try 25 anime-inspired voice effects with your mic or a short audio clip. Listen to the difference, record a take or send your voice to a call. Your audio stays in your browser.
+## Try it with headphones
 
-## Hear it first
+1. Download the Windows ZIP above, right-click it and choose **Extract All**. Keep the files together.
+2. Close any other VCClient sessions first. The included launcher stops all processes named `vcclient-server.exe` when it starts and exits.
+3. Open the extracted folder and double-click **IchinoseLoki.vbs**. The app opens in an Edge window. If Windows scripting is unavailable, use **Start-IchinoseLoki.bat** and keep its terminal open.
+4. Choose **Get samples** and download a voice after checking its terms. If you have a trusted RVC v2 model, choose **Upload model** and select its `.pth` file and optional `.index`. Select the model and let the shared files finish downloading.
+5. Under **Input / output**, set **Input** to your microphone and **Output** to your headphones. Turn down the volume, leave **Passthrough** off, click **Start** and speak.
 
-1. [Open Kasane](https://ichinoseloki.github.io/kasane/) in desktop Chrome or Edge. Put on headphones.
-2. Click **Play demo**. You’ll hear a short synthetic voice through the Shuri Himejima preset. The demo doesn’t need your microphone.
-3. Click **Hear original** to compare. Click **Hear effect** to switch back. Try Yoruichi or Tsunade, then **Play clip** to hear the same sentence again.
-4. Use the arrows to browse five portraits at a time, or search for a character or show. Click **Reset voice** to undo your adjustments.
+The ZIP includes the Windows server, interface and launchers. Voice models are separate. The initial model downloads need an internet connection.
 
-These are fan-made effects applied to the way you speak. The names describe the inspiration. Kasane contains no actor clips or trained character models. It won’t change your language, accent or delivery.
+## Let other people hear the changed voice
 
-## Use your mic
+Install [VB-CABLE](https://vb-audio.com/Cable/) if you need a virtual microphone. Restart Windows after installation. Press **Stop** before switching devices, then use these settings.
 
-Click **Start mic** and allow access. Start with **Lower** if you have a deep speaking voice. If the result sounds too high, try **Middle** or **Higher**. Pitch moves the notes you speak. Resonance changes the vowel color. Try reducing it if the effect sounds thin.
+| Where | Setting | Choose |
+| --- | --- | --- |
+| IchinoseLoki | Input | Your physical microphone |
+| IchinoseLoki | Output | CABLE Input |
+| IchinoseLoki | Monitor | Your headphones, or None |
+| Game or call | Microphone | CABLE Output |
+| Game or call | Speakers | Your headphones |
 
-Live output starts muted. Click **Record**, speak for a few seconds, then click **Finish**. Play the take back through your default device or save it as a WAV. Recordings stop after 60 seconds. Save yours before closing the tab.
+Click **Start** and check the microphone test in your chat app before joining. If people hear your regular voice, check that the chat app uses **CABLE Output** and that **Passthrough** is off. If you hear yourself twice, turn off **Monitor**.
 
-To listen as you speak, select headphones under **Send audio to** and turn on **Send live audio to output**. Speakers can feed back into your microphone. Click **Stop mic** when you’re done.
+## Launch and close
 
-## Use it in Discord, OBS or a game
+- **Create-Desktop-Icon.vbs** adds a shortcut. Move the extracted folder to its permanent home before running it.
+- With the VBS launcher, close the app window to stop the server. The local interface runs at `http://127.0.0.1:18888/`.
+- **Stop-IchinoseLoki.bat** is a fallback if the server stays open. It stops every VCClient server with the same executable name.
 
-The website can process your mic, but it can’t install a microphone device. On Windows, a virtual audio cable connects the two apps.
+## About this build
 
-1. If you don’t have one, install [VB-CABLE](https://vb-audio.com/Cable/) from its official site. Restart if prompted.
-2. Start the mic in Kasane. Choose your **physical microphone** and click **Refresh devices** if needed.
-3. Click **Use VB-CABLE** or choose **CABLE Input** under **Send audio to**. Turn on **Send live audio to output**.
-4. In the other app’s voice settings, select **CABLE Output** as its microphone. Keep the other app’s playback on your headphones.
+This is a Windows distribution based on **w-okada/voice-changer 3.0.5**. The GitHub address stays at `IchinoseLoki/kasane` so existing links keep working. Use the download above for the complete app. The [windows folder](windows/) contains the launcher files and compiled web interface for inspection. The server binary is inside the ZIP. See the [upstream project](https://github.com/w-okada/voice-changer) for the engine source.
 
-Leave Kasane open and unmuted. Check the other app’s input meter before joining a call. If you only see the default output, try a current desktop version of Chrome or Edge. Some apps don’t let you select an input device. Don’t select the cable at both ends inside Kasane.
+To verify a checkout, run `python tools/package.py --check` with Python 3.9 or newer. After editing existing interface or launcher files, run `python tools/package.py` to assemble a local ZIP in `dist/`. Python is only needed for those development tasks.
 
-## Change a clip
+<details>
+<summary>Verify the Windows download</summary>
 
-Click **Open clip** and select up to 60 seconds of audio, up to 12 MiB. Choose a format your browser can decode, such as WAV or MP3. Try a preset and click **Save WAV**. The export uses your current settings for the entire clip. Click **Clear clip** to remove it from the studio.
+In PowerShell, run this from the folder containing the downloaded ZIP.
 
-## Open it like a Windows app
-
-Extract the ZIP, then double-click **Start Kasane.cmd**. It opens the local studio in a Chrome or Edge app window when it finds one of those browsers in a standard location. Otherwise it opens your default browser. You can also open `index.html` directly.
-
-The launcher does not install a driver or change your sound settings. The virtual cable is a separate setup step for games and calls. Keep the app window open while playing. Live sending turns off when the audio devices change. Check your routing before turning it back on.
-
-## Run locally
-
-Extract the ZIP and keep the files together. Open `index.html` in Chrome. If the browser restricts mic access for local files, use the HTTPS version above or run a local server from the extracted folder.
-
-```sh
-python -m http.server 8000 --bind 127.0.0.1
+```powershell
+Get-FileHash .\IchinoseLoki-v2-windows.zip -Algorithm SHA256
 ```
 
-Open [localhost:8000](http://localhost:8000). On Windows, use `py` in place of `python` if needed.
+Expected SHA-256
 
-## How it works
-
-[voice.js](./voice.js) estimates the period of voiced speech using normalized autocorrelation. It overlaps short, aligned sections of speech to change pitch, changes the playback speed within each section for resonance, then applies tone controls and a limiter. The audio processor uses a 48 ms buffer. Your devices, browser and call app add their own delay. Single voices in a quiet room work best. Breathy sounds, noisy recordings and fast pitch changes can cause artifacts.
-
-[studio.js](./studio.js) handles device selection, presets and recording. The audio path runs locally in an AudioWorklet. Kasane never uploads your mic or clip. It requests portraits from [AniList](https://anilist.co/) over the network. Select **Character** to visit the source for each portrait. Initials appear if an image is unavailable. Portraits remain hosted by AniList and belong to their respective rights holders. This is an unofficial fan project. The demo is an original spoken test phrase synthesized with [Flite](https://github.com/festvox/flite).
-
-To run the eleven audio and preset checks, open a terminal in the project folder with Node.js 20 or newer.
-
-```sh
-node --test voice.test.cjs
+```text
+e791d6c08abbdd88d125b8c44d722cb8dbabc3afe68cb5072c2aa4122c12dd8f
 ```
+</details>
+
+[MIT license](LICENSE.txt) · [Third-party notices](THIRD-PARTY-LICENSES.txt) · [Component licenses](windows/web/licenses.json)
+
+Use voices you have permission to use. Each downloaded model has its own terms.

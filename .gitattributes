@@ -1,0 +1,10 @@
+/downloads/*.zip binary
+/windows/*.ico binary
+/windows/*.vbs -text
+/windows/*.bat -text
+/windows/*.txt -text
+/windows/web/** -text linguist-generated=true
+/windows/web/favicon.ico binary
+/icon.png binary
+/LICENSE.txt -text
+/THIRD-PARTY-LICENSES.txt -text linguist-generated=true
